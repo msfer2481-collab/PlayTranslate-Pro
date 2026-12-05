@@ -68,6 +68,9 @@ jobs:
           retention-days: 30
 
       - name: Run local Android unit tests
+        env:
+          # Robolectric resolves its Android runtime outside Gradle's repositories.
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
         run: ./gradlew --no-daemon :app:testDebugUnitTest
 
       - name: Upload unit test report

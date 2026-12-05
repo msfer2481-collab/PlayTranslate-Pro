@@ -2472,4 +2472,5 @@
     <string name="live_region_bold">خط عريض</string>
     <string name="live_region_text_size">حجم الخط %1$d</string>
     <string name="live_region_opacity">التعتيم %1$d%%</string>
+    <string name="live_region_single_capture">منطقة الالتقاط اليدوي</string>
 </resources>

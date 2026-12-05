@@ -25,6 +25,7 @@ internal class LiveRegionEditor(
     private val store: LiveRegionStore,
     private val displayId: Int,
     selectedId: String?,
+    onEditSingleCapture: () -> Unit,
     onDone: () -> Unit,
 ) : FrameLayout(context) {
     private var regions = store.onDisplay(displayId)
@@ -47,6 +48,7 @@ internal class LiveRegionEditor(
         val bar = LinearLayout(context)
         bar.addView(button(R.string.live_region_add) { add() })
         bar.addView(button(R.string.live_region_done, onDone))
+        bar.addView(button(R.string.live_region_single_capture, onEditSingleCapture))
         controls.addView(scroll(bar))
         controls.addView(settings)
         drag.onRegionChanged = { region ->

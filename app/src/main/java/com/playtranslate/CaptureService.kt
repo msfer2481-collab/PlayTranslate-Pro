@@ -2179,7 +2179,7 @@ class CaptureService : Service() {
         for ((id, mode) in newInstances) {
             if (liveModes[id] === mode) {
                 mode.start()
-                if (flash) flashRegionIndicator(id)
+                if (flash && mode !is LiveRegionMode) flashRegionIndicator(id)
             }
         }
 
@@ -2270,9 +2270,7 @@ class CaptureService : Service() {
     }
 
     internal fun onLiveRegionsEdited() {
-        if (isLive && !setLiveDisplays(gameDisplayIds.ifEmpty { setOf(primaryGameDisplayId()) })) {
-            liveModes.values.filterIsInstance<LiveRegionMode>().forEach { it.refresh() }
-        }
+        if (isLive) setLiveDisplays(gameDisplayIds.ifEmpty { setOf(primaryGameDisplayId()) })
     }
 
     fun reconcileLiveModes(reason: String = "?") {

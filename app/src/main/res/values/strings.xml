@@ -5506,4 +5506,5 @@
     <string name="live_region_bold">Bold weight</string>
     <string name="live_region_text_size">Text size %1$d</string>
     <string name="live_region_opacity">Opacity %1$d%%</string>
+    <string name="live_region_single_capture">Single capture area</string>
 </resources>

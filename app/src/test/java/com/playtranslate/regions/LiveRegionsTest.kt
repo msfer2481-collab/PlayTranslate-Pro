@@ -86,6 +86,12 @@ class LiveRegionsTest {
             submit(Color.MAGENTA, Color.YELLOW, Color.CYAN)
             assertEquals(6, reads)
             assertEquals(Color.MAGENTA.toString(), processor.result(dialogue.id))
+
+            val resized = instructions.copy(capture = RegionBounds(0f, 0.33f, 0.75f, 0.66f))
+            processor.retain(listOf(dialogue, resized, messages))
+            assertEquals("", processor.result(instructions.id))
+            assertEquals(Color.MAGENTA.toString(), processor.result(dialogue.id))
+            assertEquals(Color.CYAN.toString(), processor.result(messages.id))
         } finally {
             processor.clear()
         }

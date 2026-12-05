@@ -635,10 +635,18 @@ class OverlayUiController(
         val themed = android.view.ContextThemeWrapper(displayContext, baseActivityTheme(context))
         applyAccentOverlay(themed.theme, context)
         val selection = if (add) service.liveRegions.add(displayId).id else null
-        val editor = LiveRegionEditor(themed, service.liveRegions, displayId, selection) {
-            dismissLiveRegionEditor()
-            service.onLiveRegionsEdited()
-        }
+        val editor = LiveRegionEditor(
+            themed, service.liveRegions, displayId, selection,
+            onEditSingleCapture = {
+                dismissLiveRegionEditor()
+                service.onLiveRegionsEdited()
+                editSingleCaptureRegion(display)
+            },
+            onDone = {
+                dismissLiveRegionEditor()
+                service.onLiveRegionsEdited()
+            },
+        )
         val params = buildOverlayLayoutParams(touchable = true, windowAlpha = 1f)
         if (overlayHost.addOverlayWindow(editor, wm, params, displayId,
                 OverlayPlacement.Placed { environment, _ -> editor.setSafeInsets(environment.covered) })) {
@@ -647,6 +655,14 @@ class OverlayUiController(
             service.holdActive = true
             hideLiveRegions(displayId)
             hideTranslationOverlayForDisplay(displayId)
+        }
+    }
+
+    private fun editSingleCaptureRegion(display: Display) {
+        if (effectivelySingleScreen()) {
+            regionController.showRegionEditor(display)
+        } else {
+            sendMainActivityIntent(MainActivity.ACTION_ADD_CUSTOM_REGION, display.displayId)
         }
     }
 
@@ -2902,7 +2918,11 @@ class OverlayUiController(
         endCaptures(CaptureTakeover.QUICK_MENU)
 
         val hintKind = SourceLanguageProfiles[prefs.sourceLangId].hintTextKind
-        menu.hintModeLabel = hintModeLabelFor(prefs.overlayMode, hintKind)
+        val hasLiveRegions =
+            CaptureService.instance?.liveRegions?.onDisplay(display.displayId)?.isNotEmpty() == true
+        menu.hintModeLabel = hintModeLabelFor(
+            if (hasLiveRegions) OverlayMode.TRANSLATION else prefs.overlayMode, hintKind,
+        )
         menu.isLiveMode = CaptureService.instance?.isLive == true
         menu.captureHighlighted = captureIsPreferredPrimary
 
@@ -2914,7 +2934,9 @@ class OverlayUiController(
                 // Keep the auto-translate button's hint label in sync (Auto
                 // Furigana / Auto Pinyin / Auto Translate); it's hidden while
                 // the panel is open and shows the new label on collapse.
-                onOverlayModeChanged = { next -> menu.hintModeLabel = hintModeLabelFor(next, hintKind) },
+                onOverlayModeChanged = { next ->
+                    if (!hasLiveRegions) menu.hintModeLabel = hintModeLabelFor(next, hintKind)
+                },
                 offersDetach = offersDetach(display.displayId),
             )
         )
@@ -2984,10 +3006,8 @@ class OverlayUiController(
             dismissFloatingMenu()
             if (CaptureService.instance?.liveRegions?.onDisplay(display.displayId)?.isNotEmpty() == true) {
                 editLiveRegions(display, add = false)
-            } else if (effectivelySingleScreen()) {
-                regionController.showRegionEditor(display)
             } else {
-                sendMainActivityIntent(MainActivity.ACTION_ADD_CUSTOM_REGION, display.displayId)
+                editSingleCaptureRegion(display)
             }
         }
         // One-shot capture of the *current* region (full screen unless one is

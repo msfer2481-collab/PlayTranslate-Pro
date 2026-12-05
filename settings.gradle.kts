@@ -5,13 +5,21 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-// Lets Gradle auto-download a matching JDK when a project declares a toolchain
-// (e.g. `kotlin { jvmToolchain(17) }` in app/build.gradle.kts). Paired with
-// `org.gradle.java.installations.auto-download=true` in gradle.properties, this
-// lets anyone build without needing to install a specific JDK first — Gradle
-// will fetch one from foojay.io on demand and cache it under ~/.gradle/jdks.
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.8.0"
+// GitHub Actions installs JDK 17 before starting Gradle. Keep Foojay
+// available for local builds that need to provision the project toolchain.
+buildscript {
+    if (System.getenv("GITHUB_ACTIONS") != "true") {
+        repositories {
+            gradlePluginPortal()
+            mavenCentral()
+        }
+        dependencies {
+            classpath("org.gradle.toolchains.foojay-resolver-convention:org.gradle.toolchains.foojay-resolver-convention.gradle.plugin:0.8.0")
+        }
+    }
+}
+if (System.getenv("GITHUB_ACTIONS") != "true") {
+    apply(plugin = "org.gradle.toolchains.foojay-resolver-convention")
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)

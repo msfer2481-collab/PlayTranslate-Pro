@@ -52,7 +52,7 @@ internal class LiveRegionEditor(
         controls.addView(scroll(bar))
         controls.addView(settings)
         drag.onRegionChanged = { region ->
-            draft = RegionBounds(region.leftFraction, region.topFraction, region.rightFraction, region.bottomFraction)
+            draft = RegionBounds(region.left, region.top, region.right, region.bottom)
             outline.invalidate()
         }
         drag.onDragEnd = {

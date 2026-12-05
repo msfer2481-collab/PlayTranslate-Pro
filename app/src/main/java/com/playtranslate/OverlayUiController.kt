@@ -1,5 +1,8 @@
 package com.playtranslate
 
+import com.playtranslate.regions.LiveRegion
+import com.playtranslate.regions.LiveRegionEditor
+import com.playtranslate.regions.LiveRegionResults
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -262,6 +265,8 @@ class OverlayUiController(
             // A capture's sheet or window died with its display: drop our
             // handles rather than hold zombies (notifying the app's page),
             // and give the game screen back.
+            if (liveRegionEditorDisplayId == displayId) dismissLiveRegionEditor()
+            hideLiveRegions(displayId)
             endCaptures(CaptureTakeover.DISPLAY_GONE, setOf(displayId))
             reconcileFloatingIcons()
         }
@@ -591,6 +596,67 @@ class OverlayUiController(
     // ── Overlay-specific mutable state ───────────────────────────────────
 
     private var floatingMenu: FloatingIconMenu? = null
+    private var liveRegionEditor: LiveRegionEditor? = null
+    private var liveRegionEditorDisplayId: Int? = null
+    private val liveRegionResults = mutableMapOf<Int, LiveRegionResults>()
+
+    internal fun showLiveRegions(displayId: Int, results: List<Pair<LiveRegion, String>>) {
+        if (results.isEmpty()) {
+            hideLiveRegions(displayId)
+            return
+        }
+        val existing = liveRegionResults[displayId]
+        if (existing != null) {
+            existing.update(results)
+            return
+        }
+        val display = context.getSystemService(android.hardware.display.DisplayManager::class.java)
+            ?.getDisplay(displayId) ?: return
+        val displayContext = context.createDisplayContext(display)
+        val wm = OwnWindows.manager(displayContext) ?: return
+        val view = LiveRegionResults(displayContext).apply { update(results) }
+        val params = buildOverlayLayoutParams(touchable = false, windowAlpha = systemMaxObscuringOpacityForBackend())
+        if (overlayHost.addOverlayWindow(view, wm, params, displayId, OverlayPlacement.CaptureSpace)) {
+            liveRegionResults[displayId] = view
+            bringFloatingIconsToFront(displayId)
+        }
+    }
+
+    internal fun hideLiveRegions(displayId: Int) {
+        liveRegionResults.remove(displayId)?.let { overlayHost.removeOverlayWindow(it) }
+    }
+
+    private fun editLiveRegions(display: Display, add: Boolean) {
+        dismissLiveRegionEditor()
+        val service = CaptureService.instance ?: return
+        val displayId = display.displayId
+        val displayContext = context.createDisplayContext(display)
+        val wm = OwnWindows.manager(displayContext) ?: return
+        val themed = android.view.ContextThemeWrapper(displayContext, baseActivityTheme(context))
+        applyAccentOverlay(themed.theme, context)
+        val selection = if (add) service.liveRegions.add(displayId).id else null
+        val editor = LiveRegionEditor(themed, service.liveRegions, displayId, selection) {
+            dismissLiveRegionEditor()
+            service.onLiveRegionsEdited()
+        }
+        val params = buildOverlayLayoutParams(touchable = true, windowAlpha = 1f)
+        if (overlayHost.addOverlayWindow(editor, wm, params, displayId,
+                OverlayPlacement.Placed { environment, _ -> editor.setSafeInsets(environment.covered) })) {
+            liveRegionEditor = editor
+            liveRegionEditorDisplayId = displayId
+            service.holdActive = true
+            hideLiveRegions(displayId)
+            hideTranslationOverlayForDisplay(displayId)
+        }
+    }
+
+    private fun dismissLiveRegionEditor() {
+        val editor = liveRegionEditor ?: return
+        liveRegionEditor = null
+        liveRegionEditorDisplayId = null
+        overlayHost.removeOverlayWindow(editor, immediate = true)
+        CaptureService.instance?.holdActive = false
+    }
     /** Display the open [floatingMenu] is on. */
     private var floatingMenuDisplayId: Int? = null
     /** Keeps the open [floatingMenu]'s PlayTranslate Cloud strip current
@@ -2878,7 +2944,23 @@ class OverlayUiController(
         }
         menu.onToggleLive = {
             dismissFloatingMenu()
-            toggleLiveFromOverlay()
+            val service = CaptureService.instance
+            if (service != null && service.liveRegions.onDisplay(display.displayId).isNotEmpty()) {
+                captureIsPreferredPrimary = false
+                if (service.isLive || service.isLiveStartPending) {
+                    service.stopLive()
+                } else {
+                    dismissAllDragLookupPopups()
+                    if (!service.isConfigured) service.configureSaved(displayIds = prefs.captureDisplayIds)
+                    service.startLive(display.displayId)
+                }
+            } else {
+                toggleLiveFromOverlay()
+            }
+        }
+        menu.onAddLiveRegion = {
+            dismissFloatingMenu()
+            editLiveRegions(display, add = true)
         }
         menu.activeRegion = CaptureService.instance?.activeRegionForDisplay(display.displayId)
         menu.onRegionSelected = { region ->
@@ -2900,7 +2982,9 @@ class OverlayUiController(
         }
         menu.onCaptureRegion = {
             dismissFloatingMenu()
-            if (effectivelySingleScreen()) {
+            if (CaptureService.instance?.liveRegions?.onDisplay(display.displayId)?.isNotEmpty() == true) {
+                editLiveRegions(display, add = false)
+            } else if (effectivelySingleScreen()) {
                 regionController.showRegionEditor(display)
             } else {
                 sendMainActivityIntent(MainActivity.ACTION_ADD_CUSTOM_REGION, display.displayId)
@@ -4303,6 +4387,8 @@ class OverlayUiController(
         hideTranslationOverlay()
         dismissCapturePresentation()
         regionController.hideAll()
+        dismissLiveRegionEditor()
+        liveRegionResults.keys.toList().forEach(::hideLiveRegions)
         dismissFloatingMenu()
         hideFloatingIcon("hideAll", endsCapture = true)
         overlayHost.removeAll()

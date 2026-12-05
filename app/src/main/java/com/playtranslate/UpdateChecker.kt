@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
 object UpdateChecker {
     private const val TAG = "UpdateChecker"
     private const val RELEASES_URL =
-        "https://api.github.com/repos/dominostars/playtranslate/releases/latest"
+        "https://api.github.com/repos/msfer2481-collab/PlayTranslate-Pro/releases/latest"
     private val DEBOUNCE_MS = TimeUnit.HOURS.toMillis(24)
 
     data class Release(
@@ -157,7 +157,7 @@ object UpdateChecker {
             val tag = json.optString("tag_name", "").takeIf { it.isNotEmpty() }
                 ?: return null
             val url = json.optString("html_url", "").ifEmpty {
-                "https://github.com/dominostars/playtranslate/releases/tag/$tag"
+                "https://github.com/msfer2481-collab/PlayTranslate-Pro/releases/tag/$tag"
             }
             var apkUrl: String? = null
             var apkSize = 0L

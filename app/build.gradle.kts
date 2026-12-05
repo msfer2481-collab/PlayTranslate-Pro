@@ -20,11 +20,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.playtranslate"
+        applicationId = "com.msfer2481.gamecaptionregions"
         minSdk = 29
         targetSdk = 36
-        versionCode = 24
-        versionName = "4.0.0"
+        versionCode = 25
+        versionName = "4.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

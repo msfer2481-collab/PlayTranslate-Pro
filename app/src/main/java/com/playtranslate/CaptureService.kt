@@ -1,5 +1,7 @@
 package com.playtranslate
 
+import com.playtranslate.regions.LiveRegionMode
+import com.playtranslate.regions.LiveRegionStore
 import android.app.Notification
 import android.app.NotificationChannel
 import android.graphics.Bitmap
@@ -939,6 +941,9 @@ class CaptureService : Service() {
      *  degraded sink ([setDegraded]). Every translate entry point below
      *  delegates to it; the camera tool, the import tool and
      *  select-to-translate hold their own over the same cache. */
+    internal val liveRegions by lazy { LiveRegionStore(this) }
+    private var regionLiveDisplayId: Int? = null
+
     internal val translator by lazy { GroupTranslator(this, TranslationCache.shared, ::setDegraded) }
 
     /** Start a one-shot capture cycle on [displayId]. Caller observes the
@@ -1469,7 +1474,9 @@ class CaptureService : Service() {
         }
     }
 
-    fun startLive() {
+    fun startLive() = startLive(null)
+
+    internal fun startLive(regionDisplayId: Int?) {
         val backend = CaptureBackendResolver.active()
         if (!backend.supportsLiveMode) {
             val msg = getString(R.string.error_live_mode_unsupported_backend)
@@ -1477,6 +1484,7 @@ class CaptureService : Service() {
             Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
             return
         }
+        regionLiveDisplayId = regionDisplayId
         oneShotCaptureJob?.cancel()
         // Live start claims the game surface, as it does for the app's
         // one-shot boxes (MainActivity.onLiveModeChanged): the over-game
@@ -1904,6 +1912,7 @@ class CaptureService : Service() {
      * InAppOnly) do so when computing the target set passed to the mutator.
      */
     private fun desiredFlavor(prefs: Prefs = Prefs(this)): OverlayFlavor {
+        if (regionLiveDisplayId != null) return OverlayFlavor.TRANSLATION
         if (liveSurface() != LiveSurface.OVERLAYS) return OverlayFlavor.IN_APP_ONLY
         return when (prefs.overlayMode) {
             OverlayMode.FURIGANA -> OverlayFlavor.FURIGANA
@@ -1925,6 +1934,7 @@ class CaptureService : Service() {
      * [onLiveSurfaceChanged] is what a change calls.
      */
     internal fun liveSurface(): LiveSurface {
+        if (regionLiveDisplayId != null) return LiveSurface.OVERLAYS
         val prefs = Prefs(this)
         return liveSurface(
             targets = CaptureBackendResolver.active()
@@ -1952,6 +1962,9 @@ class CaptureService : Service() {
      * rebuilds through the same diff that handles flavor changes.
      */
     private fun desiredModeClass(flavor: OverlayFlavor, displayId: Int): Class<out LiveMode> {
+        if (flavor == OverlayFlavor.TRANSLATION && liveRegions.onDisplay(displayId).isNotEmpty()) {
+            return LiveRegionMode::class.java
+        }
         val clean = displayId == Display.DEFAULT_DISPLAY &&
             mediaProjectionController.streamKind == StreamKind.CLEAN
         return when (flavor) {
@@ -2052,7 +2065,7 @@ class CaptureService : Service() {
         // moved live capture onto the app's own screen. Stop bypasses this
         // path entirely via [tearDownAllLiveModes]; ∅ resolves to ∅ here.
         val backend = CaptureBackendResolver.active()
-        val capturable = backend.capturableTargets(this, target)
+        val capturable = backend.capturableTargets(this, target + listOfNotNull(regionLiveDisplayId))
             .filterNot { shouldSkipDisplay(it) }
             .toSet()
         // IN_APP_ONLY is single-display by design — collapse to the primary
@@ -2104,10 +2117,13 @@ class CaptureService : Service() {
                 OverlayFlavor.IN_APP_ONLY ->
                     ReconcilerLiveMode(this, id, PanelPresenter(this, id))
                 OverlayFlavor.FURIGANA -> FuriganaMode(this, id)
-                OverlayFlavor.TRANSLATION ->
-                    if (desiredClass == ReconcilerLiveMode::class.java)
+                OverlayFlavor.TRANSLATION -> when (desiredClass) {
+                    LiveRegionMode::class.java ->
+                        LiveRegionMode(this, id)
+                    ReconcilerLiveMode::class.java ->
                         ReconcilerLiveMode(this, id, TranslationPresenter(this, id))
-                    else PinholeOverlayMode(this, id)
+                    else -> PinholeOverlayMode(this, id)
+                }
             }
         }
 
@@ -2249,6 +2265,16 @@ class CaptureService : Service() {
      *
      * [reason] threads the call site for diagnostic logs.
      */
+    internal fun onRegionOcrComplete(displayId: Int) {
+        liveFeedback?.onFirstOcrComplete(displayId, cardDisplayLive = liveModes.containsKey(Display.DEFAULT_DISPLAY))
+    }
+
+    internal fun onLiveRegionsEdited() {
+        if (isLive && !setLiveDisplays(gameDisplayIds.ifEmpty { setOf(primaryGameDisplayId()) })) {
+            liveModes.values.filterIsInstance<LiveRegionMode>().forEach { it.refresh() }
+        }
+    }
+
     fun reconcileLiveModes(reason: String = "?") {
         if (!isLive) {
             Log.v(TAG, "reconcileLiveModes($reason): !isLive, no-op")
@@ -2493,6 +2519,7 @@ class CaptureService : Service() {
     }
 
     fun stopLive() {
+        regionLiveDisplayId = null
         // Abort any startLive suspended in its consent dialog — a stop must
         // win against a start that resumes later (see pendingLiveStart).
         pendingLiveStart?.cancel()

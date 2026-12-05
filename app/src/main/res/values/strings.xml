@@ -24,7 +24,7 @@
 
     <!-- Brand name of the app. Displayed in the launcher, system Settings,
          the notification shade, and many in-app surfaces. Not translated. -->
-    <string name="app_name" translatable="false">PlayTranslate</string>
+    <string name="app_name" translatable="false">GameCaption Regions</string>
 
     <!-- ═══════════════════════════════════════════════════════════════
          ACTIONS — generic button labels reused in multiple places.
@@ -47,7 +47,7 @@
          Accessibility Settings list. Must reassure users that the app
          does NOT read any UI content, monitor input, or access personal
          data — this is required by the Play Store policy disclosure. -->
-    <string name="accessibility_service_description"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> uses the Accessibility Service to take screenshots of the game screen and show a floating overlay icon. No UI content, input events, or personal data are read or monitored.</string>
+    <string name="accessibility_service_description"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> uses the Accessibility Service to take screenshots of the game screen and show a floating overlay icon. No UI content, input events, or personal data are read or monitored.</string>
 
     <!-- One-line summary shown next to the app name in the Accessibility
          Settings list, ABOVE the longer description. -->
@@ -62,7 +62,7 @@
          requested (dual-screen capture) and reassures about data
          handling. The trailing line is a step-by-step nav path through
          Android Settings; keep the arrows (→) and the app name. -->
-    <string name="accessibility_dialog_message"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> needs the Accessibility permission to capture screenshots of the game screen on the top display while staying open on the bottom display.\n\n<xliff:g id="app_name2" example="PlayTranslate">PlayTranslate</xliff:g> does not read any UI content, monitor input, or access any personal data — it only takes screenshots when you tap Translate or start live mode.\n\nGo to Settings → Accessibility → Downloaded apps → <xliff:g id="app_name3" example="PlayTranslate">PlayTranslate</xliff:g> → Enable.</string>
+    <string name="accessibility_dialog_message"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> needs the Accessibility permission to capture screenshots of the game screen on the top display while staying open on the bottom display.\n\n<xliff:g id="app_name2" example="PlayTranslate">PlayTranslate</xliff:g> does not read any UI content, monitor input, or access any personal data — it only takes screenshots when you tap Translate or start live mode.\n\nGo to Settings → Accessibility → Downloaded apps → <xliff:g id="app_name3" example="PlayTranslate">PlayTranslate</xliff:g> → Enable.</string>
 
     <!-- Positive button on the Accessibility-needed dialog: opens the
          system Accessibility Settings activity. -->
@@ -70,7 +70,7 @@
 
     <!-- Status line shown on the main screen when the user tries to
          translate before enabling Accessibility. -->
-    <string name="status_accessibility_needed">Enable <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> in Accessibility Settings first</string>
+    <string name="status_accessibility_needed">Enable <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> in Accessibility Settings first</string>
 
     <!-- ═══════════════════════════════════════════════════════════════
          QUICK SETTINGS TILE (Android system status-bar tile)
@@ -79,7 +79,7 @@
     <!-- Label of the PlayTranslate tile in the Android Quick Settings
          panel (the pull-down from the status bar). Kept identical to
          the app name so users recognise it. -->
-    <string name="tile_label" translatable="false">PlayTranslate</string>
+    <string name="tile_label" translatable="false">GameCaption Regions</string>
 
     <!-- Subtitle of the Quick Settings tile when Accessibility is
          disabled — invites the user to enable it. -->
@@ -140,18 +140,18 @@
 
     <!-- Title line of the persistent notification while the
          foreground service is running. -->
-    <string name="notif_title"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> is active</string>
+    <string name="notif_title"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> is active</string>
 
     <!-- Body line of the persistent notification — tapping it returns
          to the app. -->
-    <string name="notif_text">Tap to return to <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g></string>
+    <string name="notif_text">Tap to return to <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g></string>
 
     <!-- ═══════════════════════════════════════════════════════════════
          ONBOARDING (first-run permission wizard)
          ═══════════════════════════════════════════════════════════════ -->
 
     <!-- Welcome card title on the first-run onboarding screen. -->
-    <string name="onboarding_welcome_title">Welcome to <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>!</string>
+    <string name="onboarding_welcome_title">Welcome to <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>!</string>
 
     <!-- Tagline shown under the welcome title. "play or read" covers
          games, comics, visual novels, web pages — keep activity verbs,
@@ -217,12 +217,12 @@
 
     <!-- Subtitle of reassurance row 3 (status bar icon) on the
          notification-permission onboarding card; may wrap to two lines. -->
-    <string name="onboarding_notif_row_status_sub">A quiet indicator that <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> is running</string>
+    <string name="onboarding_notif_row_status_sub">A quiet indicator that <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> is running</string>
 
     <!-- Hint shown on the accessibility-permission card directing the
          user where to look in the system Accessibility list. <b> is
          rendered as bold. -->
-    <string name="onboarding_a11y_hint">Look for <b><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g></b></string>
+    <string name="onboarding_a11y_hint">Look for <b><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g></b></string>
 
     <!-- The Android system-settings toggle name for the overlay
          permission — match the OS translation of that setting. Embedded
@@ -239,7 +239,7 @@
     <!-- Lead-in line above the benefit rows on the "Display over other
          apps" overlay-permission card. <b> renders as bold; preserve the
          markup exactly. -->
-    <string name="onboarding_a11y_intro"><b><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g></b> needs to display over other apps to:</string>
+    <string name="onboarding_a11y_intro"><b><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g></b> needs to display over other apps to:</string>
 
     <!-- Title of benefit row 1 (translate) on the overlay-permission
          onboarding card, rendered as an onboarding_feature_row cell. -->
@@ -255,7 +255,7 @@
 
     <!-- Subtitle of benefit row 2 (quick access menu overlay) on the
          overlay-permission onboarding card; may wrap to two lines. -->
-    <string name="onboarding_a11y_row_menu_sub">Access <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> features without switching apps</string>
+    <string name="onboarding_a11y_row_menu_sub">Access <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> features without switching apps</string>
 
     <!-- Title of benefit row 3 (word lookup) on the overlay-permission
          onboarding card. -->
@@ -290,7 +290,7 @@
          were not checked, so the line says "if" and gives the menu no
          position (also top left in RTL). One sentence: it rides the
          280dp OverlayAlert card as well as the system dialogs. -->
-    <string name="a11y_restricted_settings_addendum">On Android 13 and later, if the switch is greyed out, tap it once, then open <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>\'s App info page, tap the ⋮ menu and choose Allow restricted settings.</string>
+    <string name="a11y_restricted_settings_addendum">On Android 13 and later, if the switch is greyed out, tap it once, then open <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>\'s App info page, tap the ⋮ menu and choose Allow restricted settings.</string>
 
     <!-- ═══════════════════════════════════════════════════════════════
          WORD DETAIL (bottom-sheet shown when tapping a tokenized word)
@@ -800,7 +800,7 @@
 
     <!-- Footer hint under the Capture Display picker explaining that
          the display the user is currently viewing is filtered out. -->
-    <string name="settings_capture_display_footer">Select one or more screens. The screen you\'re viewing <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> on is skipped.</string>
+    <string name="settings_capture_display_footer">Select one or more screens. The screen you\'re viewing <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> on is skipped.</string>
 
     <!-- ═══════════════════════════════════════════════════════════════
          DEEPL — settings hints and warnings.  DeepL itself is a brand;
@@ -1249,7 +1249,7 @@
     <string name="mp_overlay_permission_title">Display over other apps</string>
 
     <!-- Body of the overlay-permission prompt. -->
-    <string name="mp_overlay_permission_message"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> needs permission to display over other apps so the floating game-screen controls can show on top of your game.</string>
+    <string name="mp_overlay_permission_message"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> needs permission to display over other apps so the floating game-screen controls can show on top of your game.</string>
 
     <!-- Positive button — opens the system Overlay Settings. -->
     <string name="mp_overlay_permission_button">Open settings</string>
@@ -1333,7 +1333,7 @@
 
     <!-- Body of the same alert. The trailing nav path uses → as the
          separator; keep the app name. -->
-    <string name="overlay_icon_a11y_required_message">The floating overlay icon requires the Accessibility permission to draw on the game screen.\n\nGo to Settings → Accessibility → Downloaded apps → <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> → Enable.</string>
+    <string name="overlay_icon_a11y_required_message">The floating overlay icon requires the Accessibility permission to draw on the game screen.\n\nGo to Settings → Accessibility → Downloaded apps → <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> → Enable.</string>
 
     <!-- Title of the alert shown when the accessibility service is enabled
          in system Settings but Android has stopped it and will not rebind
@@ -1345,13 +1345,13 @@
 
     <!-- Body of the same alert. Names no cause, since none is established
          for any one phone. -->
-    <string name="a11y_stuck_message">Accessibility is enabled for <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>, but Android has stopped the service and will not restart it on its own. Your device may report the app as malfunctioning in accessibility settings.\n\nTo fix it, turn the service off and back on in your accessibility settings.</string>
+    <string name="a11y_stuck_message">Accessibility is enabled for <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>, but Android has stopped the service and will not restart it on its own. Your device may report the app as malfunctioning in accessibility settings.\n\nTo fix it, turn the service off and back on in your accessibility settings.</string>
 
     <!-- Extra paragraph appended to the same alert on Xiaomi devices: the
          two settings of the Fix disappearing icon page's Xiaomi cards
          (sources in their comments). Neither entry's label is quoted,
          since both vary by MIUI / HyperOS version. -->
-    <string name="a11y_stuck_message_xiaomi">On Xiaomi devices, also allow autostart for <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> and set its battery use to No restrictions in the app\'s system settings. Without these, the system may keep stopping the service.</string>
+    <string name="a11y_stuck_message_xiaomi">On Xiaomi devices, also allow autostart for <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> and set its battery use to No restrictions in the app\'s system settings. Without these, the system may keep stopping the service.</string>
 
     <!-- ═══════════════════════════════════════════════════════════════
          ACCESSIBILITY-REQUIRED ALERT (capture-display picker, hotkeys,
@@ -1364,16 +1364,16 @@
 
     <!-- Body shown when the user tried to change which display(s) are
          captured. -->
-    <string name="a11y_required_displays_message">Changing screens or translating multiple screens at once requires the Accessibility permission. It lets <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> capture any display, not just the main one.</string>
+    <string name="a11y_required_displays_message">Changing screens or translating multiple screens at once requires the Accessibility permission. It lets <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> capture any display, not just the main one.</string>
 
     <!-- Body shown when the user tried to set a global hotkey. -->
-    <string name="a11y_required_hotkey_message">Setting hotkeys requires the Accessibility permission. It lets <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> detect the keys you press while gaming.</string>
+    <string name="a11y_required_hotkey_message">Setting hotkeys requires the Accessibility permission. It lets <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> detect the keys you press while gaming.</string>
 
     <!-- Body shown when the user toggled the "Enhanced auto-translate"
          row on. Deliberately vague — sells the experience improvement
          without listing the underlying mechanisms (button-press
          refresh, touch-through overlays, hotkeys, multi-display). -->
-    <string name="a11y_required_enhanced_message"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> uses these enhanced controls to improve the auto-translate experience.</string>
+    <string name="a11y_required_enhanced_message"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> uses these enhanced controls to improve the auto-translate experience.</string>
 
     <!-- Shown on API 29 (Android 10) when the user taps an accessibility-gated
          feature (multi-display, hotkeys, enhanced auto-translate). The
@@ -1424,7 +1424,7 @@
     <string name="anki_not_installed_title">Create flashcard for review</string>
 
     <!-- Body of the AnkiDroid-not-installed dialog. -->
-    <string name="anki_not_installed_message">Save words you discover while playing and review them later.\n\n<xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> can save translated sentences, vocabulary, and screenshots directly to <xliff:g id="brand_ankidroid" example="AnkiDroid">AnkiDroid</xliff:g>, a free spaced-repetition flashcard app.</string>
+    <string name="anki_not_installed_message">Save words you discover while playing and review them later.\n\n<xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> can save translated sentences, vocabulary, and screenshots directly to <xliff:g id="brand_ankidroid" example="AnkiDroid">AnkiDroid</xliff:g>, a free spaced-repetition flashcard app.</string>
 
     <!-- Positive button on the not-installed dialog — opens the Play
          Store listing. -->
@@ -1438,7 +1438,7 @@
     <string name="anki_permission_rationale_title"><xliff:g id="brand_ankidroid" example="AnkiDroid">AnkiDroid</xliff:g> permission needed</string>
 
     <!-- Body of the permission-rationale dialog. -->
-    <string name="anki_permission_rationale_message">To add flashcards to <xliff:g id="brand_anki" example="Anki">Anki</xliff:g>, <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> needs permission to access <xliff:g id="brand_ankidroid" example="AnkiDroid">AnkiDroid</xliff:g>.\n\nTap Continue to grant this permission.</string>
+    <string name="anki_permission_rationale_message">To add flashcards to <xliff:g id="brand_anki" example="Anki">Anki</xliff:g>, <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> needs permission to access <xliff:g id="brand_ankidroid" example="AnkiDroid">AnkiDroid</xliff:g>.\n\nTap Continue to grant this permission.</string>
 
     <!-- Generic Continue button (also used elsewhere). -->
     <string name="btn_continue">Continue</string>
@@ -1709,7 +1709,7 @@
 
     <!-- Right-side text when no card type has been picked — falls back
          to the bundled default template. -->
-    <string name="anki_card_type_row_empty">Default (<xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>)</string>
+    <string name="anki_card_type_row_empty">Default (<xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>)</string>
 
     <!-- Sheet title for the card-type picker. -->
     <string name="anki_card_type_pick_title">Select Card Type</string>
@@ -1848,7 +1848,7 @@
 
     <!-- Full words-table HTML (for sentence cards). -->
     <string name="anki_content_words_table">Words list (sentence cards)</string>
-    <string name="anki_content_words_table_desc">A formatted list of every word <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> detected in the sentence, with readings and definitions.</string>
+    <string name="anki_content_words_table_desc">A formatted list of every word <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> detected in the sentence, with readings and definitions.</string>
 
     <!-- The Yomitan pitch/frequency options below appear in the Anki “Map field” content-source picker dialog (Japanese mining notes); each pair is one option’s label plus its description line. “Lapis”/“JPMN” are community card-template brands; ★ is the star glyph (U+2605). -->
 
@@ -3469,11 +3469,11 @@
 
     <!-- Title of the dialog shown at cold launch when a previous-session
          crash report was found on disk. -->
-    <string name="crash_dialog_title"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> crashed previously</string>
+    <string name="crash_dialog_title"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> crashed previously</string>
 
     <!-- Body of the crash-report dialog — discloses what's in the
          report. -->
-    <string name="crash_dialog_message">Send the crash report to the developer? It includes a stack trace, recent app logs, and any text <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> has recently OCR\'d or looked up. No account info.</string>
+    <string name="crash_dialog_message">Send the crash report to the developer? It includes a stack trace, recent app logs, and any text <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> has recently OCR\'d or looked up. No account info.</string>
 
     <!-- "Send" button on the crash-report dialog. -->
     <string name="crash_dialog_send">Send</string>
@@ -3488,7 +3488,7 @@
     <!-- Crash-report email subject line. %1$s = the app version
          (e.g. "2.2.0").  "PlayTranslate" is the app name; do not
          translate. -->
-    <string name="crash_email_subject"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> crash – v<xliff:g id="version" example="2.2.0">%1$s</xliff:g></string>
+    <string name="crash_email_subject"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> crash – v<xliff:g id="version" example="2.2.0">%1$s</xliff:g></string>
 
     <!-- Crash-report email body. -->
     <string name="crash_email_body">Steps to reproduce:\n\n(Optional — describe what you were doing when this happened.)\n\nDevice info is included in the attached file.</string>
@@ -3507,7 +3507,7 @@
 
     <!-- Body of the new-version dialog.  %1$s = the new version tag
          (e.g. "v2.3.0"). -->
-    <string name="update_dialog_message"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> <xliff:g id="version_tag" example="v2.3.0">%1$s</xliff:g> is available on <xliff:g id="brand_github" example="GitHub">GitHub</xliff:g>.</string>
+    <string name="update_dialog_message"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> <xliff:g id="version_tag" example="v2.3.0">%1$s</xliff:g> is available on <xliff:g id="brand_github" example="GitHub">GitHub</xliff:g>.</string>
 
     <!-- "View release notes" button on the update dialog (opens the GitHub
          release page in a browser). -->
@@ -3533,7 +3533,7 @@
 
     <!-- Title of the download-progress popup. "PlayTranslate" is the app
          name; do not translate. -->
-    <string name="update_progress_title">Updating <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g></string>
+    <string name="update_progress_title">Updating <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g></string>
 
     <!-- Byte progress line: received / total. Locale-neutral. -->
     <string name="update_progress_downloading" translatable="false">%1$s / %2$s</string>
@@ -3549,7 +3549,7 @@
     <!-- Body of the unknown-sources explainer. Warns that Android may
          restart the app when the permission is toggled. "PlayTranslate" is
          the app name; do not translate. -->
-    <string name="update_unknown_sources_message">To finish updating, allow <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> to install app updates on the settings screen that opens. Android may restart the app when the permission is turned on. The downloaded update is kept and installation continues automatically.</string>
+    <string name="update_unknown_sources_message">To finish updating, allow <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> to install app updates on the settings screen that opens. Android may restart the app when the permission is turned on. The downloaded update is kept and installation continues automatically.</string>
 
     <!-- Button on the unknown-sources explainer that opens the system
          settings screen. -->
@@ -3567,7 +3567,7 @@
 
     <!-- Failure body: the file isn't a PlayTranslate APK at all.
          "PlayTranslate" is the app name; do not translate. -->
-    <string name="update_error_wrong_package">The downloaded file isn\'t a <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> update. Get the update from <xliff:g id="brand_github" example="GitHub">GitHub</xliff:g> instead.</string>
+    <string name="update_error_wrong_package">The downloaded file isn\'t a <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> update. Get the update from <xliff:g id="brand_github" example="GitHub">GitHub</xliff:g> instead.</string>
 
     <!-- Failure body: the downloaded APK's version isn't newer than the
          installed one (the system installer would reject the downgrade). -->
@@ -3593,7 +3593,7 @@
 
     <!-- Body of that alert. %1$s = the installed version (e.g. "2.4.1").
          "PlayTranslate" is the app name; do not translate. -->
-    <string name="update_none_message"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> <xliff:g id="version" example="2.4.1">%1$s</xliff:g> is the latest version.</string>
+    <string name="update_none_message"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> <xliff:g id="version" example="2.4.1">%1$s</xliff:g> is the latest version.</string>
 
     <!-- Title of the alert shown when a manual "Check for updates" couldn't
          reach the release server (offline, timeout, server error). -->
@@ -4397,7 +4397,7 @@
          rationale; "on this device" is the privacy statement. -->
     <string name="history_toggle_subtitle">Save captured sentences on this device</string>
     <!-- Empty-state body on the History screen when the master toggle is off (doubles as onboarding). -->
-    <string name="history_empty_off">Text history is off. Turn it on to keep the sentences <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> captures.</string>
+    <string name="history_empty_off">Text history is off. Turn it on to keep the sentences <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> captures.</string>
     <!-- Empty-state body on the History screen when the toggle is on but nothing is recorded yet. -->
     <string name="history_empty_none">Nothing here yet. Lines appear as they are translated.</string>
     <!-- Expanded-row action on the History screen: copy the entry to the clipboard. -->
@@ -4711,7 +4711,7 @@
     <string name="quick_tile_add_row_title">Add Quick Settings tile</string>
 
     <!-- Subtitle on the same row. -->
-    <string name="quick_tile_add_row_subtitle">Toggle <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> from your status bar</string>
+    <string name="quick_tile_add_row_subtitle">Toggle <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> from your status bar</string>
 
     <!-- Subtitle once the tile has been added (the row shows a check). -->
     <string name="quick_tile_added_row_subtitle">Added to Quick Settings</string>
@@ -4843,7 +4843,7 @@
     <string name="settings_support_keep_running_title">Fix disappearing icon</string>
 
     <!-- Subtitle under that row: the mechanism behind the symptom. -->
-    <string name="settings_support_keep_running_subtitle">Stop your phone from closing <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g></string>
+    <string name="settings_support_keep_running_subtitle">Stop your phone from closing <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g></string>
 
     <!-- Row title in Support: opens a pre-addressed email to the support
          address with recent logs and any crash files attached. Phrased as
@@ -4858,7 +4858,7 @@
     <!-- Subject of the bug-report email. %1$s = the app version
          (e.g. "2.2.0"). Mirrors crash_email_subject. "PlayTranslate" is the
          app name; do not translate. -->
-    <string name="settings_support_report_bug_email_subject"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> bug report – v<xliff:g id="version" example="2.2.0">%1$s</xliff:g></string>
+    <string name="settings_support_report_bug_email_subject"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> bug report – v<xliff:g id="version" example="2.2.0">%1$s</xliff:g></string>
 
     <!-- Body of the bug-report email: a prompt the user answers above the
          attachment. -->
@@ -4874,19 +4874,19 @@
          ═══════════════════════════════════════════════════════════════ -->
 
     <!-- Alert title. -->
-    <string name="kill_notice_title">Android closed <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g></string>
+    <string name="kill_notice_title">Android closed <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g></string>
 
     <!-- Alert body when the system's exit record says low memory. -->
-    <string name="kill_notice_body_memory">Your phone ran low on memory and closed <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> while it was on. That is why the floating icon disappeared.</string>
+    <string name="kill_notice_body_memory">Your phone ran low on memory and closed <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> while it was on. That is why the floating icon disappeared.</string>
 
     <!-- Alert body for every other kind of kill (a ROM's battery or memory
          manager, a force stop). -->
-    <string name="kill_notice_body_other">Your phone closed <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> while it was on. That is why the floating icon disappeared. Some phones do this to save battery.</string>
+    <string name="kill_notice_body_other">Your phone closed <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> while it was on. That is why the floating icon disappeared. Some phones do this to save battery.</string>
 
     <!-- Alert body when the record says the package was force-stopped,
          which the user's own Settings force stop and a ROM's cleaner both
          produce: the sentence leaves the attribution to the user. -->
-    <string name="kill_notice_body_stopped"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> was stopped while it was on. If you did not stop it yourself, your phone\'s battery or memory manager may have. That is why the floating icon disappeared.</string>
+    <string name="kill_notice_body_stopped"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> was stopped while it was on. If you did not stop it yourself, your phone\'s battery or memory manager may have. That is why the floating icon disappeared.</string>
 
     <!-- Sentence appended to any body when the controls are already back
          (restored by the app before the user saw the alert). -->
@@ -4907,7 +4907,7 @@
     <string name="keep_running_title">Fix disappearing icon</string>
 
     <!-- One line under the title, before the cards. -->
-    <string name="keep_running_intro">These settings make it less likely that your phone closes <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> while you play.</string>
+    <string name="keep_running_intro">These settings make it less likely that your phone closes <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> while you play.</string>
 
     <!-- Centered label in the cards' place when every setting on the page
          is already made: nothing left to recommend, so it points at the
@@ -4926,7 +4926,7 @@
          Android 12+ and "Not optimized" on 10 and 11
          (manager_battery_usage_unrestricted_title, high_power_on), so
          neither label is quoted. Hidden once held. -->
-    <string name="keep_running_battery_title">Let <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> always run in the background</string>
+    <string name="keep_running_battery_title">Let <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> always run in the background</string>
 
     <!-- Line under the battery card. A verified effect: the exemption lets
          Android's own restart of the killed service promote to the
@@ -4934,7 +4934,7 @@
          2026-10-06, commit 08be2403; Moto G pass 2026-10-07: icon back
          about 36 s after a kill while locked, and without the exemption
          only at the next app open). -->
-    <string name="keep_running_battery_line">If your phone closes <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>, this lets it start again on its own.</string>
+    <string name="keep_running_battery_line">If your phone closes <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>, this lets it start again on its own.</string>
 
     <!-- Card title: enable the accessibility service (the "Enhanced
          auto-translate" mode). Hidden once enabled and bound. -->
@@ -4945,7 +4945,7 @@
          MediaProjection backend (Moto G 2025 and the Thor), and the Moto's
          low-memory kill wave of 2026-10-05 stopped above 100. On Android
          13+ AccessibilityHelp appends a11y_restricted_settings_addendum. -->
-    <string name="keep_running_accessibility_line">Runs <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> with the priority of an accessibility service, which memory cleanups rarely reach.</string>
+    <string name="keep_running_accessibility_line">Runs <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> with the priority of an accessibility service, which memory cleanups rarely reach.</string>
 
     <!-- Line under the accessibility card when the service is enabled in
          Settings but Android has not bound it (a kill whose restart was
@@ -4958,7 +4958,7 @@
     <!-- Line under the tile card. No tap count is promised: on the
          MediaProjection backend the tap is followed by the system's
          screen-capture consent. -->
-    <string name="keep_running_tile_line">Turns <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> back on from any screen.</string>
+    <string name="keep_running_tile_line">Turns <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> back on from any screen.</string>
 
     <!-- Toast shown when a card's own settings screen cannot be opened and
          the app's App info page opens instead; the card title names the
@@ -4979,7 +4979,7 @@
          switch governs starting in the background by its own description
          ("allowed to start in background", the DriveQuant guides); no
          source states what happens without it. -->
-    <string name="keep_running_xiaomi_autostart_line">In Settings, search for autostart and allow it for <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>. Without it, Xiaomi may keep <xliff:g id="app_name2" example="PlayTranslate">PlayTranslate</xliff:g> from starting again after closing it.</string>
+    <string name="keep_running_xiaomi_autostart_line">In Settings, search for autostart and allow it for <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>. Without it, Xiaomi may keep <xliff:g id="app_name2" example="PlayTranslate">PlayTranslate</xliff:g> from starting again after closing it.</string>
 
     <!-- Xiaomi card: the per-app battery entry, whose "No restrictions"
          option is the one constant. The entry is "Battery saver" on MIUI
@@ -4994,7 +4994,7 @@
     <string name="keep_running_xiaomi_battery_title">Set battery use to No restrictions</string>
 
     <!-- Line under the Xiaomi battery card: where the entry is, by version. -->
-    <string name="keep_running_xiaomi_battery_line">In <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>\'s app settings, open the battery entry (Battery saver, Battery or Power, depending on your version) and choose No restrictions.</string>
+    <string name="keep_running_xiaomi_battery_line">In <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>\'s app settings, open the battery entry (Battery saver, Battery or Power, depending on your version) and choose No restrictions.</string>
 
     <!-- Xiaomi card, instructions only (no screen to open): lock the app's
          card in the Recents screen. Gesture: touch and hold the card, then
@@ -5002,10 +5002,10 @@
          some versions lock on pulling the card down (dontkillmyapp.com/xiaomi,
          secondary). No source states what locking spares the app from, so
          the line claims nothing. -->
-    <string name="keep_running_xiaomi_lock_title">Lock <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> in Recents</string>
+    <string name="keep_running_xiaomi_lock_title">Lock <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> in Recents</string>
 
     <!-- Line under the Xiaomi lock card: the gesture. -->
-    <string name="keep_running_xiaomi_lock_line">Open Recents, hold the <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> card and tap the lock. On some versions, pull the card down instead.</string>
+    <string name="keep_running_xiaomi_lock_line">Open Recents, hold the <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> card and tap the lock. On some versions, pull the card down instead.</string>
 
     <!-- Huawei / Honor card: the "App launch" screen, where an app goes
          from "Manage automatically" to three manual switches. Labels and
@@ -5015,7 +5015,7 @@
     <string name="keep_running_huawei_app_launch_title">Manage App launch manually</string>
 
     <!-- Line under the Huawei App launch card: the path, then the switches. -->
-    <string name="keep_running_huawei_app_launch_line">In Settings, search for App launch, turn off Manage automatically for <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>, then turn on Auto-launch, Secondary launch and Run in background.</string>
+    <string name="keep_running_huawei_app_launch_line">In Settings, search for App launch, turn off Manage automatically for <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>, then turn on Auto-launch, Secondary launch and Run in background.</string>
 
     <!-- OPPO / realme / OnePlus card. "Auto-launch apps" under Phone
          Manager > Privacy permissions, and Settings > Battery > App battery
@@ -5027,7 +5027,7 @@
     <string name="keep_running_oppo_auto_launch_title">Allow auto-launch and background activity</string>
 
     <!-- Line under the OPPO card. The effect is hedged; no source states it. -->
-    <string name="keep_running_oppo_auto_launch_line">In Settings, search for auto-launch and allow it for <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>, then in its battery settings allow background activity. Without these, the phone may stop <xliff:g id="app_name2" example="PlayTranslate">PlayTranslate</xliff:g> in the background or keep it from starting again.</string>
+    <string name="keep_running_oppo_auto_launch_line">In Settings, search for auto-launch and allow it for <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>, then in its battery settings allow background activity. Without these, the phone may stop <xliff:g id="app_name2" example="PlayTranslate">PlayTranslate</xliff:g> in the background or keep it from starting again.</string>
 
     <!-- vivo / iQOO card. "Autostart" (in iManager, or Settings > More
          settings > Applications on newer versions) and Settings > Battery >
@@ -5038,7 +5038,7 @@
     <string name="keep_running_vivo_autostart_title">Allow autostart and background power use</string>
 
     <!-- Line under the vivo card. The effect is hedged; no source states it. -->
-    <string name="keep_running_vivo_autostart_line">In Settings, search for Autostart and allow it for <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g>, then in the Battery settings allow it high background power use. Without these, the phone may stop <xliff:g id="app_name2" example="PlayTranslate">PlayTranslate</xliff:g> in the background or keep it from starting again.</string>
+    <string name="keep_running_vivo_autostart_line">In Settings, search for Autostart and allow it for <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g>, then in the Battery settings allow it high background power use. Without these, the phone may stop <xliff:g id="app_name2" example="PlayTranslate">PlayTranslate</xliff:g> in the background or keep it from starting again.</string>
 
     <!-- Samsung card: the "Never sleeping apps" list under "Background
          usage limits" in the Battery settings (samsung.com/us ANS00088422,
@@ -5055,7 +5055,7 @@
          alarms and foreground services restricted; support page:
          never-sleeping apps "will never turn off or sleep in the
          background"). -->
-    <string name="keep_running_samsung_never_sleeping_line">In the Battery settings, under Background usage limits, add <xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> to Never sleeping apps. Samsung puts apps it has not seen used for a few days to sleep and limits what they can do in the background.</string>
+    <string name="keep_running_samsung_never_sleeping_line">In the Battery settings, under Background usage limits, add <xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> to Never sleeping apps. Samsung puts apps it has not seen used for a few days to sleep and limits what they can do in the background.</string>
 
     <!-- Row title — manual update check (first row of the Support section). -->
     <string name="settings_support_check_updates_title">Check for updates</string>
@@ -5133,7 +5133,7 @@
 
     <!-- Share-sheet subject when the user holds Report a bug to send the
          logs somewhere other than email. -->
-    <string name="settings_debug_export_logs_subject"><xliff:g id="app_name" example="PlayTranslate">PlayTranslate</xliff:g> logs</string>
+    <string name="settings_debug_export_logs_subject"><xliff:g id="app_name" example="PlayTranslate">GameCaption Regions</xliff:g> logs</string>
 
     <!-- Error toast shown if log export failed. %1$s = exception
          class name (e.g. "FileNotFoundException"). -->
@@ -5489,4 +5489,21 @@
          (backend error or empty result; there is no OCR in this flow). -->
     <string name="process_text_translation_failed">Couldn\'t translate the selected text. Check your connection or language settings.</string>
 
+    <string name="live_region_add">Add translation box +</string>
+    <string name="live_region_done">Done</string>
+    <string name="live_region_number">Box %1$d</string>
+    <string name="live_region_edit_capture">Edit capture area</string>
+    <string name="live_region_edit_output">Edit translation position</string>
+    <string name="live_region_lock">Lock position</string>
+    <string name="live_region_unlock">Unlock position</string>
+    <string name="live_region_hide">Hide box</string>
+    <string name="live_region_show">Show box</string>
+    <string name="live_region_delete">Delete box</string>
+    <string name="live_region_font_sans">Font: Sans</string>
+    <string name="live_region_font_serif">Font: Serif</string>
+    <string name="live_region_font_mono">Font: Monospace</string>
+    <string name="live_region_regular">Regular weight</string>
+    <string name="live_region_bold">Bold weight</string>
+    <string name="live_region_text_size">Text size %1$d</string>
+    <string name="live_region_opacity">Opacity %1$d%%</string>
 </resources>

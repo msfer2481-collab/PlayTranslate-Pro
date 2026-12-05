@@ -19,7 +19,6 @@ object LogExporter {
 
     /** Where the crash dialog and Settings → Report a bug address their email. */
     const val SUPPORT_EMAIL = "support@playtranslate.com"
-    private const val FILE_PROVIDER_AUTHORITY = "com.playtranslate.fileprovider"
     private const val LOGS_DIR = "logs"
     private const val LOGCAT_LINES = "5000"
 
@@ -189,7 +188,7 @@ object LogExporter {
     }
 
     private fun fileToUri(context: Context, file: File): Uri =
-        FileProvider.getUriForFile(context, FILE_PROVIDER_AUTHORITY, file)
+        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
 
     private fun buildSendIntent(uris: List<Uri>, mimeType: String = "text/plain"): Intent {
         return if (uris.size == 1) {

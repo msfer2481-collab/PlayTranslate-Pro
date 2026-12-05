@@ -2455,4 +2455,21 @@
     <string name="inflection_volitional">العزم</string>
     <string name="inflection_imperative">الأمر</string>
     <string name="inflection_more">+<xliff:g id="count" example="2">%1$d</xliff:g> أخرى</string>
+    <string name="live_region_add">إضافة مربع ترجمة +</string>
+    <string name="live_region_done">تم</string>
+    <string name="live_region_number">مربع %1$d</string>
+    <string name="live_region_edit_capture">تعديل منطقة الالتقاط</string>
+    <string name="live_region_edit_output">تعديل موقع الترجمة</string>
+    <string name="live_region_lock">قفل الموقع</string>
+    <string name="live_region_unlock">إلغاء قفل الموقع</string>
+    <string name="live_region_hide">إخفاء المربع</string>
+    <string name="live_region_show">إظهار المربع</string>
+    <string name="live_region_delete">حذف المربع</string>
+    <string name="live_region_font_sans">الخط: بلا زوائد</string>
+    <string name="live_region_font_serif">الخط: بزوائد</string>
+    <string name="live_region_font_mono">الخط: أحادي المسافة</string>
+    <string name="live_region_regular">خط عادي</string>
+    <string name="live_region_bold">خط عريض</string>
+    <string name="live_region_text_size">حجم الخط %1$d</string>
+    <string name="live_region_opacity">التعتيم %1$d%%</string>
 </resources>

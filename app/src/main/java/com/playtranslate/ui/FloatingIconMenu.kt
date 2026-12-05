@@ -126,6 +126,7 @@ class FloatingIconMenu(context: Context, showCloudHeader: Boolean) : FrameLayout
     /** Momentary one-shot: capture-and-translate the current region. */
     var onTranslateOnce: (() -> Unit)? = null
     var onCaptureRegion: (() -> Unit)? = null
+    var onAddLiveRegion: (() -> Unit)? = null
     /** "Record audio" — request the MediaProjection consent that game-audio
      *  recording rides on. Wired only when [showRecordAudio]. */
     var onRecordAudio: (() -> Unit)? = null
@@ -384,7 +385,7 @@ class FloatingIconMenu(context: Context, showCloudHeader: Boolean) : FrameLayout
         // divider under it stack above the padded lanes.
         val cloudRowHeight = (26 * dp).toInt()
         val cloudDividerHeight = (1 * dp).toInt()
-        collapsedCardHeightPx = laneHeight + 2 * pad +
+        collapsedCardHeightPx = laneHeight + 3 * pad + (44 * dp).toInt() +
             if (showCloudHeader) cloudRowHeight + cloudDividerHeight else 0
 
         // ── Secondary lane (left): three icon-only square buttons ─────────
@@ -564,6 +565,17 @@ class FloatingIconMenu(context: Context, showCloudHeader: Boolean) : FrameLayout
             addView(lanesRow, LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ))
+            addView(TextView(context).apply {
+                setText(R.string.live_region_add)
+                setTextColor(textColor)
+                gravity = Gravity.CENTER
+                setPadding(pad, 0, pad, 0)
+                maxLines = 2
+                isFocusable = true
+                setOnClickListener { onAddLiveRegion?.invoke() }
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (44 * dp).toInt()).apply {
+                bottomMargin = pad
+            })
         }
         addView(menuCard, LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,

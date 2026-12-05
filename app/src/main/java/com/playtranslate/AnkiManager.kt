@@ -41,7 +41,6 @@ class AnkiManager(private val context: Context) {
         const val PERMISSION = "com.ichi2.anki.permission.READ_WRITE_DATABASE"
 
         private const val AUTHORITY = "com.ichi2.anki.flashcards"
-        private const val FILE_PROVIDER_AUTHORITY = "com.playtranslate.fileprovider"
 
         /** AnkiDroid field separator (ASCII 31, unit separator) */
         private const val SEP = "\u001f"
@@ -549,7 +548,7 @@ class AnkiManager(private val context: Context) {
      */
     fun addMediaFromFile(file: File): String? {
         return try {
-            val fileUri = FileProvider.getUriForFile(context, FILE_PROVIDER_AUTHORITY, file)
+            val fileUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
             context.grantUriPermission(
                 "com.ichi2.anki", fileUri,
                 Intent.FLAG_GRANT_READ_URI_PERMISSION

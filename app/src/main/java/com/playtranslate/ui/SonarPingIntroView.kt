@@ -6,7 +6,6 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -17,6 +16,8 @@ import android.view.View
 import android.view.animation.Interpolator
 import android.view.animation.PathInterpolator
 import com.playtranslate.R
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.toColorInt
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withTranslation
@@ -154,9 +155,8 @@ class SonarPingIntroView(
     // ── Paints ───────────────────────────────────────────────────────────
 
     private val appIconBitmapPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private val launcherBitmap: Bitmap = BitmapFactory.decodeResource(
-        resources, R.mipmap.ic_launcher_img
-    )
+    private val launcherBitmap: Bitmap =
+        requireNotNull(ContextCompat.getDrawable(context, R.drawable.ic_gamecaption_regions)).toBitmap()
     /** Circle clip used while drawing the launcher art so the oversized
      *  bitmap (1.5× — see [APP_ICON_FILL_RATIO]) gets cropped to a perfect
      *  circle. Mirrors OverlayAlert's outline-clipped frame approach. */

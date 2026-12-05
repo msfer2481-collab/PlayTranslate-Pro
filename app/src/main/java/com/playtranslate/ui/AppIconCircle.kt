@@ -11,7 +11,7 @@ import com.playtranslate.R
 
 /**
  * The PlayTranslate mark in a circle [sizePx] across, as a view: the
- * launcher art ([R.mipmap.ic_launcher_img]) drawn 1.5× its circular frame
+ * launcher art ([R.drawable.ic_gamecaption_regions]) drawn 1.5× its circular frame
  * so it bleeds past every edge and the frame's oval outline crops it,
  * the same crop [SonarPingIntroView] draws on a canvas. Used by
  * [OverlayAlert]'s header and the translation-error pill. The caller sets
@@ -28,7 +28,7 @@ fun appIconCircle(context: Context, sizePx: Int): FrameLayout {
     }
     val imgSize = (sizePx * 1.5f).toInt()
     frame.addView(ImageView(context).apply {
-        setImageResource(R.mipmap.ic_launcher_img)
+        setImageResource(R.drawable.ic_gamecaption_regions)
         scaleType = ImageView.ScaleType.FIT_CENTER
         // The mark is deliberately larger than its circular frame and bleeds
         // past every edge; Gravity.CENTER states that directly. Negative

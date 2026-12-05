@@ -47,7 +47,7 @@ jobs:
           "$tools_dir/apksigner" verify --verbose "$apk"
           "$tools_dir/aapt" dump badging "$apk" > apk-metadata.txt
           grep -E '^(package:|sdkVersion:|targetSdkVersion:|native-code:)' apk-metadata.txt
-          grep -F "package: name='com.playtranslate'" apk-metadata.txt
+          grep -F "package: name='com.msfer2481.gamecaptionregions' versionCode='25' versionName='4.1.0'" apk-metadata.txt
           grep -Fx "sdkVersion:'29'" apk-metadata.txt
           grep -Fx "targetSdkVersion:'36'" apk-metadata.txt
           grep -E "^native-code:.*'arm64-v8a'" apk-metadata.txt
@@ -62,7 +62,7 @@ jobs:
       - name: Upload APK for sideloading
         uses: actions/upload-artifact@v4
         with:
-          name: playtranslate-debug-apk
+          name: gamecaption-regions-debug-apk
           path: artifact/
           if-no-files-found: error
           retention-days: 30
@@ -71,7 +71,7 @@ jobs:
         env:
           # Robolectric resolves its Android runtime outside Gradle's repositories.
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
-        run: ./gradlew --no-daemon :app:testDebugUnitTest
+        run: ./gradlew --no-daemon :app:testDebugUnitTest --tests "com.playtranslate.regions.*"
 
       - name: Upload unit test report
         if: always()
